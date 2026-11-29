@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#06080b" />
+<title>末班车 · 三号线</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06080b;--edge:#1a222b;--ink:#e7edf4;--ink2:#93a1b0;--ink3:#5d6a78;
+  --brass:#c99f4a;--brass-l:#e9cd8b;
+}
+html,body{min-height:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  touch-action:manipulation;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.serif{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,serif}
+
+/* ---------- 背景：隧道 ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+   radial-gradient(120% 70% at 50% -10%,#0f1720 0%,transparent 60%),
+   radial-gradient(90% 60% at 50% 115%,#081018 0%,transparent 62%),
+   #06080b;}
+.bg i{position:absolute;top:-30%;bottom:-30%;width:26%;
+  background:linear-gradient(90deg,transparent,rgba(140,175,215,.10),transparent);
+  filter:blur(6px);animation:pass 11s linear infinite;opacity:.9}
+.bg i:nth-child(1){left:4%;animation-delay:0s}
+.bg i:nth-child(2){left:42%;animation-duration:15s;animation-delay:-4s;opacity:.55}
+.bg i:nth-child(3){left:74%;animation-duration:19s;animation-delay:-9s;opacity:.38}
+@keyframes pass{0%{transform:translateX(-18%)}100%{transform:translateX(18%)}}
+.bg:after{content:'';position:absolute;inset:0;
+  background:radial-gradient(115% 85% at 50% 45%,transparent 38%,rgba(0,0,0,.7) 100%)}
+
+.screen{position:relative;z-index:1;display:none;min-height:100dvh}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- 标题 ---------- */
+#title.on{display:flex;align-items:center;justify-content:center;padding:34px 22px}
+.ti{max-width:560px;width:100%;text-align:center;animation:rise .9s ease both}
+.kicker{font-size:11.5px;letter-spacing:.42em;color:var(--brass);margin-bottom:28px}
+h1{font-size:clamp(36px,9vw,54px);font-weight:400;letter-spacing:.14em;line-height:1.2;color:#eef3f9}
+h1 small{display:block;font-size:.36em;letter-spacing:.56em;color:var(--ink3);margin-top:16px;padding-left:.56em}
+.rule{width:52px;height:1px;background:var(--brass);margin:28px auto;opacity:.85}
+.blurb{color:var(--ink2);font-size:15px;line-height:2.15;letter-spacing:.02em}
+.blurb strong{color:#c8d5e2;font-weight:400}
+.how{margin:32px auto 0;max-width:430px;border:1px solid var(--edge);border-radius:12px;
+  padding:16px 19px;text-align:left;color:var(--ink3);font-size:13px;line-height:2.05;
+  background:rgba(255,255,255,.012)}
+.how b{color:var(--ink2);font-weight:500;margin-right:.6em}
+.cta{margin-top:34px;display:inline-flex;align-items:center;gap:12px;
+  border:1px solid rgba(201,159,74,.55);background:rgba(201,159,74,.07);color:var(--brass-l);
+  padding:15px 36px;border-radius:999px;font-size:15px;letter-spacing:.24em;transition:.25s}
+.cta:hover{background:rgba(201,159,74,.16);border-color:var(--brass);
+  box-shadow:0 0 0 1px rgba(201,159,74,.14),0 14px 44px -20px rgba(201,159,74,.7)}
+.cta:active{transform:translateY(1px)}
+.foot{margin-top:26px;font-size:11px;letter-spacing:.26em;color:#3d4854}
+
+/* ---------- 游戏 ---------- */
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 44px;display:grid;
+  grid-template-columns:minmax(0,1fr) 286px;gap:18px;align-items:start}
+@media (max-width:880px){.wrap{grid-template-columns:1fr;padding-bottom:30px}}
+
+.hud{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 3px 13px}
+.hud .clk{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:15px;letter-spacing:.1em;color:#b9c7d6}
+.hud .ap{display:flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.18em;color:var(--ink3)}
+.dots{display:flex;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22303c;transition:.35s}
+.dot.on{background:var(--brass);box-shadow:0 0 10px rgba(201,159,74,.65)}
+
+.panel{border:1px solid var(--edge);border-radius:16px;
+  background:linear-gradient(180deg,rgba(15,21,28,.97),rgba(9,13,18,.97));
+  box-shadow:inset 0 30px 80px -60px #000,0 24px 60px -44px #000}
+.stage{padding:26px 26px 20px}
+@media (max-width:520px){.stage{padding:20px 17px 16px}}
+
+.narr{font-size:17px;line-height:2.06;letter-spacing:.01em;min-height:184px;color:#d9e2ec}
+@media (max-width:520px){.narr{font-size:16px;line-height:1.96;min-height:150px}}
+.narr p{opacity:0;animation:fin .75s ease forwards}
+.narr p+p{margin-top:9px}
+.narr p.q{color:var(--brass-l)}
+.narr p.d{color:var(--ink3);font-size:.94em}
+@keyframes fin{to{opacity:1}}
+
+.acts{margin-top:22px;border-top:1px solid rgba(255,255,255,.06);padding-top:6px}
+.acts h3{font-size:10.5px;letter-spacing:.32em;color:#4d5a67;font-weight:400;margin:15px 0 9px}
+.list{display:flex;flex-direction:column;gap:8px}
+.act{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:13px 15px;border:1px solid #1e2831;border-radius:11px;
+  background:rgba(255,255,255,.012);color:#cfdae5;font-size:14.5px;line-height:1.5;
+  transition:.2s;min-height:46px}
+.act:hover:not(:disabled){border-color:rgba(201,159,74,.5);background:rgba(201,159,74,.055);color:#fff}
+.act:active:not(:disabled){transform:translateY(1px)}
+.act:disabled{opacity:.28;cursor:not-allowed}
+.act .cost{margin-left:auto;flex:none;display:flex;gap:4px;align-items:center}
+.act .cost i{width:5px;height:5px;border-radius:50%;background:var(--brass);opacity:.9}
+.act.secret{border-color:rgba(201,159,74,.45);background:rgba(201,159,74,.09);
+  color:var(--brass-l);animation:secretIn .6s ease both}
+@keyframes secretIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.side{position:sticky;top:18px}
+@media (max-width:880px){.side{position:static}}
+.side .panel{padding:16px 16px 18px}
+.side h4{font-size:10.5px;letter-spacing:.3em;color:#4d5a67;font-weight:400;margin-bottom:13px}
+.evlist{list-style:none;display:flex;flex-direction:column;gap:10px}
+.evlist li{font-size:13px;line-height:1.72;color:#a9b8c6;padding-left:14px;position:relative;
+  animation:fin .6s ease both}
+.evlist li:before{content:'';position:absolute;left:0;top:.66em;width:4px;height:4px;
+  border-radius:50%;background:var(--brass);opacity:.85}
+.evlist li.e{color:#4a5661;padding-left:0}
+.evlist li.e:before{display:none}
+
+/* ---------- 结局 ---------- */
+#end.on{display:flex;align-items:center;justify-content:center;padding:38px 20px}
+.end{max-width:600px;width:100%;animation:rise 1.1s ease both}
+.end .tag{font-size:10.5px;letter-spacing:.44em;color:var(--brass);text-align:center}
+.end h2{font-size:clamp(26px,7vw,32px);font-weight:400;letter-spacing:.18em;text-align:center;
+  margin:18px 0 8px;color:#eef3f9;padding-left:.18em}
+.end .epi{text-align:center;color:#4d5a67;font-size:11.5px;letter-spacing:.24em;margin-bottom:28px}
+.end .body{font-size:16.5px;line-height:2.18;color:#d3dde8}
+.end .body p+p{margin-top:11px}
+.end .body .lit{color:var(--brass-l)}
+.recap{margin-top:26px;border:1px solid var(--edge);border-radius:12px;padding:14px 16px;
+  font-size:12.5px;color:#94a3b2;line-height:1.9;background:rgba(255,255,255,.012)}
+.recap b{color:#c2cedb;font-weight:500;display:block;margin-bottom:6px;font-size:10.5px;letter-spacing:.28em}
+.endbtns{display:flex;gap:10px;margin-top:26px;justify-content:center;flex-wrap:wrap}
+.btn2{border:1px solid #26323d;border-radius:999px;padding:12px 26px;font-size:13.5px;
+  color:#b9c7d6;transition:.2s;min-height:44px}
+.btn2:hover{border-color:rgba(201,159,74,.6);color:var(--brass-l)}
+.btn2.pri{border-color:rgba(201,159,74,.55);background:rgba(201,159,74,.085);color:var(--brass-l)}
+@media (prefers-reduced-motion:reduce){
+  .bg i{animation:none}.narr p{opacity:1;animation:none}
+  .evlist li{animation:none}.ti,.end{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<section id="title" class="screen on">
+  <div class="ti">
+    <div class="kicker">万物皆可交互 · 互动叙事</div>
+    <h1 class="serif">末班车<small>三 号 线</small></h1>
+    <div class="rule"></div>
+    <p class="blurb serif">
+      23:47，你在末班地铁上醒来。<br />
+      背包不见了，列车停在一段封死的隧道里。<br />
+      广播说：请勿下车。<br />
+      <strong>车门会在零点打开——在那之前，你有六次机会。</strong>
+    </p>
+    <div class="how">
+      <div><b>怎么玩</b>点选一个行动，消耗 1 次机会，时间推进 2 分钟。</div>
+      <div><b>要做什么</b>找回背包，或者弄清它为什么不见了。</div>
+      <div><b>结局</b>共 4 个。同一件事，看你信谁。</div>
+    </div>
+    <button class="cta" id="startBtn">上 车</button>
+    <div class="foot" id="progress"></div>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="wrap">
+    <div>
+      <div class="hud">
+        <div class="clk" id="clock">23:47</div>
+        <div class="ap"><span>机会</span><span class="dots" id="dots"></span></div>
+      </div>
+      <div class="panel stage">
+        <div class="narr serif" id="narr"></div>
+        <div class="acts" id="acts"></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel">
+        <h4>你还记得</h4>
+        <ul class="evlist" id="evlist"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="end" class="screen"><div class="end" id="endBox"></div></section>
+
+<script>
+(function () {
+  'use strict';
+
+  var TOTAL = 6, START = 23 * 60 + 47, STEP = 2;
+  var KEY = 'lasttrain.endings.v1';
+  var S = null;
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(min) {
+    var m = ((min % 1440) + 1440) % 1440;
+    var h = Math.floor(m / 60), n = m % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (n < 10 ? '0' : '') + n;
+  }
+
+  /* ---------------- 剧本 ---------------- */
+
+  var INTRO = [
+    '（你醒过来的时候，脸贴着冰凉的座椅。）',
+    '23:47。三号线。车厢里只剩三个人。',
+    '列车停在两站之间。灯亮着，空调在响，窗外没有站台。',
+    '你摸了摸肩上——背包不在了。',
+    '广播：「前方信号故障，请勿下车。」'
+  ];
+
+  var FAREWELL = [
+    '（车灯闪了一下，暗下去半格。）',
+    '零点到了。'
+  ];
+
+  var FINAL = [
+    '门开了一条缝。隧道里的风灌进来，带着铁锈味。',
+    '三个人都站了起来。',
+    '男人的报纸落在座位上。女孩抱紧了花。老人把耳机线一圈一圈缠好。',
+    '（你会说什么？）'
+  ];
+
+  var ACTIONS = [
+    {
+      id: 'girl1', group: '车厢里的人', label: '问那个抱花的女孩', cost: 1,
+      lines: [
+        '（她抬起头。花抱得很紧，包花的报纸已经洇湿了一片。）',
+        '「你脸朝下摔的。」',
+        '「声音很大。我以为你死了。」',
+        '「我一直在数。数到一百二十的时候，你动了。」'
+      ],
+      ev: '女孩数到一百二十，我才动',
+      give: { girl1: true }
+    },
+    {
+      id: 'man1', group: '车厢里的人', label: '问那个擦眼镜的男人', cost: 1,
+      lines: [
+        '（他把眼镜摘下来，举到灯下看了看，又开始擦。）',
+        '「我什么也没看见。」',
+        '（他膝盖上的报纸摊开着，一版也没有翻过。）'
+      ],
+      give: { man1: true }
+    },
+    {
+      id: 'old1', group: '车厢里的人', label: '问那个戴耳机的老人', cost: 1,
+      lines: [
+        '（他睁开眼，耳机还戴着。）',
+        '「我在听自己的心跳。」',
+        '（车厢里很安静。）',
+        '（他的耳机线垂在胸前，没有插进任何东西。）'
+      ],
+      give: { old1: true }
+    },
+    {
+      id: 'girl2', group: '车厢里的人', label: '再问女孩一句', cost: 1,
+      need: function (s) { return s.used.girl1; },
+      lines: [
+        '「我的包，你看见了吗？」',
+        '（她想了想，摇头。）',
+        '「你摔之前，两只手就是空的。」',
+        '「我看得很清楚。你扶着扶手，站了很久。」'
+      ],
+      ev: '摔倒之前，我两只手都是空的',
+      give: { girl2: true }
+    },
+    {
+      id: 'man2', group: '车厢里的人', label: '再问男人一句', cost: 1,
+      need: function (s) { return s.used.man1; },
+      lines: [
+        '（你把身体转过去，他的手停了。）',
+        '「……你摔下来的时候，撞到了我的膝盖。」',
+        '（他指了指西裤上一块颜色更深的布。）',
+        '「我扶了你一把。你的手很凉。」',
+        '「包？扶你的时候，你手上什么也没有。」'
+      ],
+      ev: '扶我的时候，我手上已经没有包',
+      give: { man2: true }
+    },
+    {
+      id: 'old2', group: '车厢里的人', label: '让老人把耳机里的录音放给你听', cost: 2,
+      need: function (s) { return s.used.old1; },
+      lines: [
+        '（他把耳机摘下来，递给你。）',
+        '「我孙子的手表落在我这儿了。这东西会自己录。」',
+        '（你戴上。声音很闷。）',
+        '先是一串脚步。然后是重物落地的声音——不是人，是更小的东西，铁的，磕在地板上。',
+        '接着才是你摔下来的声音。',
+        '最后有一句很轻的、你自己的声音：「别打开。」'
+      ],
+      ev: '录音里：包先落地，我摔在后头',
+      give: { old2: true }
+    },
+    {
+      id: 'floor', group: '车厢', label: '低头，看座椅底下', cost: 1,
+      lines: [
+        '（你低下头。）',
+        '座椅底下有一道很细的反光，随着车厢的轻微震动，一闪，一闪。',
+        '像是有谁把一件金属的东西，往深处推了一下。'
+      ],
+      ev: '座椅底下有一道反光',
+      give: { floor: true }
+    },
+    {
+      id: 'pocket', group: '车厢', label: '摸一遍自己的衣兜', cost: 1,
+      lines: [
+        '（衣兜里的东西不多。）',
+        '一张车票，一枚一元硬币，还有一张对折的纸条。',
+        '纸条上是你的字：「别打开。」',
+        '（你不记得写过这句话。）'
+      ],
+      ev: '口袋里有一张纸条，写着「别打开」',
+      give: { note: true }
+    },
+    {
+      id: 'window', group: '车厢', label: '看向车窗', cost: 1,
+      lines: [
+        '（窗外没有风景。）',
+        '只有一段封死的水泥墙，墙上留着水痕，一道一道往下走。',
+        '列车轻轻晃了一下，又停住。',
+        '广播：「请乘客耐心等待。」'
+      ],
+      give: { window: true }
+    }
+  ];
+
+  var E1 = {
+    id: 'E1', tag: '真 相', title: '配 型 成 功',
+    body: [
+      '你的手伸进座椅底下，指尖碰到冰凉的金属扣。',
+      '包被推到很深的地方，像有人不希望你这么快找到它。',
+      '（那个人是你。）',
+      '你把它拖出来。拉链、侧袋、那封信，都在。',
+      '医院的章，日期，还有一行小字：<span class="lit">配型成功。</span>',
+      '你不想看这行字。所以在车厢晃动的某一秒里，你把它塞进了自己再也想不起来的地方。',
+      '门开着。三个人陆续下车，谁也没有回头。',
+      '你们谁也没有做错什么。'
+    ]
+  };
+
+  var E2 = {
+    id: 'E2', tag: '部 分 真 相', title: '脚 下',
+    body: [
+      '你的手伸进座椅底下，指尖碰到冰凉的金属扣。',
+      '包在。里面少了一件东西，你一时想不起是什么。',
+      '（你想不起来，自己是什么时候把它推下去的。）',
+      '门开着。三个人都走了。',
+      '灯在你身后灭掉的时候，你还在原地站着。'
+    ]
+  };
+
+  var E3 = {
+    man: [
+      '「是你拿的。」',
+      '他愣了一下，把眼镜摘下来，慢慢地擦。',
+      '「我扶你的时候，你两只手都是空的。」他说，「你可以不信。」',
+      '他下车了。门在他身后合上。',
+      '包再也没找到。你后来才明白，那天丢的不是包。'
+    ],
+    girl: [
+      '「包在你那儿。」',
+      '她抱紧花，指节发白。',
+      '「我只是……坐在对面。」',
+      '她说完就从你身边挤过去。花掉了一朵，被门口的人踩扁。',
+      '包再也没找到。'
+    ],
+    old: [
+      '「录音是你删的吧。」',
+      '他看了你很久，把耳机摘下来，放在座位上。',
+      '「那是我孙子的东西。」',
+      '他走得很慢，没有回头。',
+      '你捡起那只耳机。里面什么也没有。'
+    ]
+  };
+
+  var E4 = {
+    id: 'E4', tag: '沉 默', title: '门 开 了',
+    body: [
+      '你没说话。',
+      '三个人从你身边走过去，一个接一个。',
+      '最后一个下车的是那个女孩。她把一朵白花留在座椅上。',
+      '门合上。车厢的灯灭了。',
+      '你在黑暗里听见自己的心跳，很吵。'
+    ]
+  };
+
+  /* ---------------- 存档 ---------------- */
+  function loadEnds() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+  }
+  function saveEnd(id) {
+    try {
+      var a = loadEnds();
+      if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(KEY, JSON.stringify(a)); }
+    } catch (e) {}
+  }
+
+  /* ---------------- 渲染 ---------------- */
+  function scr(id) {
+    ['title', 'game', 'end'].forEach(function (x) { $(x).classList.toggle('on', x === id); });
+    window.scrollTo(0, 0);
+  }
+
+  function renderNarr(lines) {
+    var host = $('narr');
+    host.innerHTML = lines.map(function (l, i) {
+      var c = l.charAt(0) === '（' ? 'd' : (l.charAt(0) === '「' ? 'q' : '');
+      var d = Math.min(i * 0.34, 2.4).toFixed(2);
+      return '<p class="' + c + '" style="animation-delay:' + d + 's">' + l + '</p>';
+    }).join('');
+  }
+
+  function paintHud() {
+    $('clock').textContent = S.over ? '00:00' : fmt(START + (TOTAL - S.ap) * STEP);
+    var d = '';
+    for (var i = 0; i < TOTAL; i++) {
+      d += '<span class="dot' + ((!S.over && i < S.ap) ? ' on' : '') + '"></span>';
+    }
+    $('dots').innerHTML = d;
+  }
+
+  function renderEv() {
+    var host = $('evlist');
+    if (!S.list.length) {
+      host.innerHTML = '<li class="e">还什么也没有查。</li>';
+      return;
+    }
+    host.innerHTML = S.list.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  }
+
+  function costDots(n) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += '<i></i>';
+    return '<span class="cost">' + s + '</span>';
+  }
+
+  function renderActs() {
+    var host = $('acts'), groups = {}, order = ['车厢里的人', '车厢'], html = '';
+    ACTIONS.forEach(function (a) {
+      if (a.need && !a.need(S)) return;
+      if ((S.used[a.id] || 0) >= 1) return;
+      (groups[a.group] = groups[a.group] || []).push(a);
+    });
+    order.forEach(function (g) {
+      if (!groups[g]) return;
+      html += '<h3>' + g + '</h3><div class="list">';
+      groups[g].forEach(function (a) {
+        var ok = S.ap >= a.cost;
+        html += '<button class="act" data-id="' + a.id + '"' + (ok ? '' : ' disabled') + '>'
+          + '<span>' + a.label + '</span>' + costDots(a.cost) + '</button>';
+      });
+      html += '</div>';
+    });
+    html += '<h3>车 门</h3><div class="list">'
+      + '<button class="act" data-id="__wait"><span>什么也不做，等到车门打开</span>'
+      + '<span class="cost"></span></button></div>';
+    host.innerHTML = html;
+    bindActs(host);
+  }
+
+  function bindActs(host) {
+    Array.prototype.forEach.call(host.querySelectorAll('.act'), function (b) {
+      b.addEventListener('click', function () { onAct(b.getAttribute('data-id')); });
+    });
+  }
+
+  function renderFinalActs() {
+    var opts = [
+      { id: 'man', label: '「是你拿的。」——看着那个男人' },
+      { id: 'girl', label: '「包在你那儿。」——看着那个女孩' },
+      { id: 'old', label: '「录音是你删的吧。」——看着那个老人' },
+      { id: 'silent', label: '什么也不说，跟着他们下车' }
+    ];
+    if (S.ev.floor || S.ev.girl2) {
+      opts.unshift({ id: 'under', label: '什么也不说，弯下腰，把手伸进座椅底下', secret: true });
+    }
+    var html = '<h3>你会说什么</h3><div class="list">';
+    opts.forEach(function (o) {
+      html += '<button class="act' + (o.secret ? ' secret' : '') + '" data-id="' + o.id + '">'
+        + '<span>' + o.label + '</span><span class="cost"></span></button>';
+    });
+    html += '</div>';
+    var host = $('acts');
+    host.innerHTML = html;
+    Array.prototype.forEach.call(host.querySelectorAll('.act'), function (b) {
+      b.addEventListener('click', function () { showEnding(endingFor(b.getAttribute('data-id'))); });
+    });
+  }
+
+  /* ---------------- 流程 ---------------- */
+  function onAct(id) {
+    if (id === '__wait') { showFinal([]); return; }
+    var a = null;
+    ACTIONS.forEach(function (x) { if (x.id === id) a = x; });
+    if (!a || S.ap < a.cost || (S.used[a.id] || 0) >= 1) return;
+
+    S.ap -= a.cost;
+    S.used[a.id] = (S.used[a.id] || 0) + 1;
+    if (a.give) for (var k in a.give) S.ev[k] = true;
+    if (a.ev && S.list.indexOf(a.ev) < 0) S.list.push(a.ev);
+
+    renderEv();
+    paintHud();
+
+    if (S.ap <= 0) {
+      showFinal(a.lines);
+      return;
+    }
+    renderNarr(a.lines);
+    renderActs();
+  }
+
+  function showFinal(extra) {
+    var lines = (extra && extra.length ? extra : []).concat(FAREWELL, FINAL);
+    S.over = true;
+    renderNarr(lines);
+    renderEv();
+    renderFinalActs();
+    paintHud();
+  }
+
+  function endingFor(pick) {
+    if (pick === 'under') {
+      if (S.ev.note && S.ev.old2) return E1;
+      return E2;
+    }
+    if (pick === 'silent') return E4;
+    return {
+      id: 'E3', tag: '错 怪', title: '对 不 起', body: E3[pick] || E3.man
+    };
+  }
+
+  function showEnding(e) {
+    saveEnd(e.id);
+    var n = loadEnds().length;
+    var html = '<div class="tag">' + e.tag + '</div>'
+      + '<h2 class="serif">' + e.title + '</h2>'
+      + '<div class="epi">已解锁 ' + n + ' / 4</div>'
+      + '<div class="body serif">' + (e.body || []).map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>'
+      + '<div class="recap"><b>你还记得</b>'
+      + (S.list.length ? S.list.join(' · ') : '你什么也没有查。') + '</div>'
+      + '<div class="endbtns">'
+      + '<button class="btn2 pri" id="againBtn">再坐一次</button>'
+      + '<button class="btn2" id="titleBtn">回到标题</button></div>';
+    $('endBox').innerHTML = html;
+    scr('end');
+    $('againBtn').addEventListener('click', function () { newGame(); });
+    $('titleBtn').addEventListener('click', function () { showTitle(); });
+  }
+
+  function showTitle() {
+    var n = loadEnds().length;
+    $('progress').textContent = n ? '已解锁结局 ' + n + ' / 4' : '还没坐过这趟车';
+    scr('title');
+  }
+
+  function newGame() {
+    S = { ap: TOTAL, used: {}, ev: {}, list: [], over: false };
+    scr('game');
+    renderNarr(INTRO);
+    paintHud();
+    renderEv();
+    renderActs();
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function boot() {
+    showTitle();
+    $('startBtn').addEventListener('click', newGame);
+
+    /* 调试/截图入口：?t=hub|act|final|e1|e4|auto1..auto4 */
+    var t = new URLSearchParams(location.search).get('t');
+    if (!t) return;
+    newGame();
+    if (t === 'act') { onAct('floor'); }
+    else if (t === 'final') { S.ev.floor = true; S.list = ['座椅底下有一道反光']; showFinal([]); }
+    else if (t === 'e1') {
+      S.ev.floor = true; S.ev.note = true; S.ev.old2 = true;
+      S.list = ['座椅底下有一道反光', '口袋里有一张纸条，写着「别打开」', '录音里：包先落地，我摔在后头'];
+      showEnding(E1);
+    } else if (t === 'e4') { S.list = []; showEnding(E4); }
+    else if (t.indexOf('auto') === 0) {
+      var routes = {
+        auto1: ['floor', 'pocket', 'old1', 'old2'],
+        auto2: ['floor', 'window', 'girl1'],
+        auto3: ['man1', 'man2'],
+        auto4: []
+      };
+      var picks = { auto1: 'under', auto2: 'under', auto3: 'man', auto4: 'silent' };
+      (routes[t] || []).forEach(function (id) { onAct(id); });
+      showFinal([]);
+      $('endBox').setAttribute('data-ap', String(S.ap));
+      $('endBox').setAttribute('data-ev', JSON.stringify(S.list));
+      showEnding(endingFor(picks[t] || 'silent'));
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
