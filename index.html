@@ -15,8 +15,6 @@
     --mute: #7a8b96;
     --silk: #8fd4c8;
     --ember: #e4b56a;
-    --ember-deep: #c4893a;
-    --void: #1a2830;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,10 +26,7 @@
     touch-action: none;
     user-select: none;
   }
-  canvas {
-    display: block; width: 100%; height: 100%;
-    cursor: crosshair;
-  }
+  canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
 
   .ui {
     position: fixed; inset: 0; pointer-events: none;
@@ -40,18 +35,15 @@
   .topbar {
     display: flex; justify-content: space-between; align-items: flex-start;
     padding: max(16px, env(safe-area-inset-top)) 22px 0;
-    gap: 16px;
+    gap: 16px; z-index: 2;
   }
   .brand {
     font-family: "Cormorant Garamond", "Noto Serif SC", serif;
-    letter-spacing: .28em;
-    font-size: 13px;
-    color: var(--ember);
-    opacity: .9;
+    letter-spacing: .28em; font-size: 13px; color: var(--ember); opacity: .92;
   }
   .hud {
-    display: flex; gap: 18px; align-items: center;
-    font-size: 12px; letter-spacing: .18em; color: var(--mute);
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: flex-end;
+    font-size: 12px; letter-spacing: .16em; color: var(--mute);
   }
   .hud b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   .inkbar {
@@ -62,17 +54,14 @@
     display: block; height: 100%; width: 100%;
     background: linear-gradient(90deg, var(--silk), #b8ebe0);
     transform-origin: left center;
-    transition: transform .12s linear;
   }
 
   .center {
     flex: 1; display: flex; align-items: center; justify-content: center;
-    padding: 24px;
+    padding: 24px; z-index: 2;
   }
   .panel {
-    pointer-events: auto;
-    text-align: center;
-    max-width: 460px;
+    pointer-events: auto; text-align: center; max-width: 460px;
     animation: rise .9s cubic-bezier(.2,.8,.2,1) both;
   }
   @keyframes rise {
@@ -87,108 +76,82 @@
     color: var(--ember); margin-bottom: 22px;
   }
   h1 {
-    font-size: clamp(48px, 12vw, 78px);
-    font-weight: 400;
-    letter-spacing: .22em;
-    line-height: 1;
-    color: #f2f6f8;
-    text-indent: .22em;
+    font-size: clamp(48px, 12vw, 78px); font-weight: 400;
+    letter-spacing: .22em; line-height: 1; color: #f2f6f8; text-indent: .22em;
   }
   h1 em {
-    display: block;
-    font-style: italic;
+    display: block; font-style: italic;
     font-family: "Cormorant Garamond", serif;
-    font-size: .28em;
-    letter-spacing: .42em;
-    color: var(--mute);
-    margin-top: 18px;
-    text-indent: .42em;
+    font-size: .28em; letter-spacing: .42em; color: var(--mute);
+    margin-top: 18px; text-indent: .42em;
   }
   .rule {
     width: 42px; height: 1px; margin: 26px auto;
     background: linear-gradient(90deg, transparent, var(--ember), transparent);
   }
   .blurb {
-    color: var(--mute);
-    font-size: 15px;
-    line-height: 2.1;
-    letter-spacing: .04em;
+    color: var(--mute); font-size: 15px; line-height: 2.1; letter-spacing: .04em;
   }
   .blurb strong { color: #c9d7df; font-weight: 400; }
 
   .howto {
-    margin: 28px auto 0;
-    text-align: left;
-    max-width: 340px;
+    margin: 28px auto 0; text-align: left; max-width: 340px;
     padding: 16px 18px;
     border: 1px solid rgba(143,212,200,.18);
     background: rgba(8,18,22,.55);
     backdrop-filter: blur(10px);
     border-radius: 14px;
-    font-size: 13px;
-    line-height: 2;
-    color: #8fa0aa;
+    font-size: 13px; line-height: 2; color: #8fa0aa;
   }
   .howto b { color: var(--silk); font-weight: 500; margin-right: .55em; }
 
   .cta {
-    margin-top: 30px;
-    pointer-events: auto;
-    appearance: none; border: none; cursor: pointer;
-    font: inherit;
-    letter-spacing: .32em;
-    padding: 15px 34px;
-    border-radius: 999px;
+    margin-top: 30px; pointer-events: auto;
+    appearance: none; border: none; cursor: pointer; font: inherit;
+    letter-spacing: .32em; padding: 15px 34px; border-radius: 999px;
     color: #061014;
     background: linear-gradient(135deg, #d8c08a, var(--ember));
-    box-shadow:
-      0 0 0 1px rgba(228,181,106,.35),
-      0 18px 50px -18px rgba(228,181,106,.75);
+    box-shadow: 0 0 0 1px rgba(228,181,106,.35), 0 18px 50px -18px rgba(228,181,106,.75);
     transition: transform .2s, filter .2s;
   }
   .cta:hover { filter: brightness(1.06); }
   .cta:active { transform: translateY(1px) scale(.985); }
   .ghost {
-    margin-top: 14px;
-    background: transparent;
-    color: var(--mute);
-    box-shadow: none;
-    border: 1px solid rgba(255,255,255,.12);
-    letter-spacing: .22em;
-    font-size: 13px;
-    padding: 12px 26px;
+    margin-top: 14px; background: transparent; color: var(--mute);
+    box-shadow: none; border: 1px solid rgba(255,255,255,.12);
+    letter-spacing: .22em; font-size: 13px; padding: 12px 26px;
   }
   .ghost:hover { color: var(--ink); border-color: rgba(143,212,200,.35); filter: none; }
 
   .toast {
     position: fixed; left: 50%; bottom: max(28px, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    pointer-events: none;
-    font-size: 13px; letter-spacing: .2em;
-    color: var(--silk);
-    opacity: 0;
-    transition: opacity .35s, transform .35s;
+    transform: translateX(-50%); pointer-events: none;
+    font-size: 13px; letter-spacing: .2em; color: var(--silk);
+    opacity: 0; transition: opacity .35s, transform .35s; z-index: 3;
   }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(-6px); }
 
   .level-tag {
-    position: fixed; left: 50%; top: 48%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    font-size: clamp(28px, 8vw, 42px);
-    letter-spacing: .36em;
-    color: rgba(232,238,242,.92);
-    text-indent: .36em;
-    opacity: 0;
+    position: fixed; left: 50%; top: 46%;
+    transform: translate(-50%, -50%); pointer-events: none;
+    font-size: clamp(28px, 8vw, 42px); letter-spacing: .36em;
+    color: rgba(232,238,242,.92); text-indent: .36em;
+    opacity: 0; z-index: 3;
     transition: opacity .5s, transform .7s cubic-bezier(.2,.8,.2,1);
   }
-  .level-tag.on {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+  .level-tag.on { opacity: 1; }
+
+  .combo {
+    position: fixed; left: 50%; top: 18%; transform: translateX(-50%);
+    pointer-events: none; z-index: 3;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px; letter-spacing: .28em; color: var(--ember);
+    opacity: 0; transition: opacity .25s, transform .35s;
   }
+  .combo.on { opacity: 1; transform: translateX(-50%) translateY(-8px); }
 
   @media (prefers-reduced-motion: reduce) {
-    .panel, .level-tag { animation: none; transition: none; }
+    .panel, .level-tag, .combo { animation: none; transition: none; }
   }
 </style>
 </head>
@@ -202,6 +165,7 @@
       <span>关卡 <b id="lv">1</b>/3</span>
       <span>星火 <b id="stars">0</b>/<span id="starsMax">5</span></span>
       <span>命 <b id="lives">3</b></span>
+      <span>分 <b id="score">0</b></span>
       <span class="inkbar" title="丝线"><i id="inkFill"></i></span>
     </div>
   </div>
@@ -219,7 +183,7 @@
       <div class="howto">
         <div><b>拖动</b>消耗丝线，画出临时轨道</div>
         <div><b>目标</b>接住星火，收集本关全部星屑</div>
-        <div><b>注意</b>丝会消散；掉出画面即失败</div>
+        <div><b>注意</b>丝会消散；掉出画面扣命（共 3 命）</div>
       </div>
       <button class="cta" id="startBtn">开 始 织 造</button>
     </div>
@@ -236,6 +200,7 @@
 </div>
 
 <div class="level-tag" id="levelTag"></div>
+<div class="combo" id="comboEl"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -252,8 +217,12 @@
   var endPanel = document.getElementById('endPanel');
   var levelTag = document.getElementById('levelTag');
   var toastEl = document.getElementById('toast');
+  var comboEl = document.getElementById('comboEl');
   var inkFill = document.getElementById('inkFill');
   var nextBtn = document.getElementById('nextBtn');
+
+  var params = new URLSearchParams(location.search);
+  var shotMode = params.get('shot'); // title | play | clear | fail
 
   var audioCtx = null;
   function ensureAudio() {
@@ -288,15 +257,15 @@
   window.addEventListener('resize', resize);
   resize();
 
-  /* ---------- Levels: constellation targets ---------- */
   var LEVELS = [
     {
       name: '初丝',
       ink: 1,
       shards: [
-        [0.28, 0.42], [0.50, 0.28], [0.72, 0.42], [0.62, 0.62], [0.38, 0.62]
+        [0.30, 0.40], [0.50, 0.26], [0.70, 0.40], [0.60, 0.60], [0.40, 0.60]
       ],
-      links: [[0,1],[1,2],[2,3],[3,4],[4,0],[1,3],[1,4]]
+      links: [[0,1],[1,2],[2,3],[3,4],[4,0],[1,3],[1,4]],
+      hint: true
     },
     {
       name: '弧光',
@@ -318,34 +287,38 @@
     }
   ];
 
-  var state = 'title'; // title | playing | clear | fail
+  var state = 'title';
   var level = 0;
   var ink = 1;
-  var silk = []; // {pts:[{x,y}], age, life}
+  var silk = [];
   var drawing = null;
   var mote = null;
   var shards = [];
   var particles = [];
   var sparks = [];
+  var floats = [];
   var shake = 0;
   var collected = 0;
   var combo = 0;
+  var score = 0;
   var lives = 3;
   var levelAge = 0;
   var last = 0;
   var flash = 0;
+  var bloom = 0;
   var bgStars = [];
+  var pointer = { x: 0, y: 0, on: false };
+  var demoMote = { t: 0 };
 
   function seedBg() {
     bgStars = [];
-    for (var i = 0; i < 90; i++) {
+    for (var i = 0; i < 110; i++) {
       bgStars.push({
-        x: Math.random(),
-        y: Math.random(),
-        r: 0.4 + Math.random() * 1.4,
-        a: 0.15 + Math.random() * 0.55,
+        x: Math.random(), y: Math.random(),
+        r: 0.35 + Math.random() * 1.5,
+        a: 0.12 + Math.random() * 0.55,
         p: Math.random() * Math.PI * 2,
-        s: 0.4 + Math.random() * 1.2
+        s: 0.35 + Math.random() * 1.3
       });
     }
   }
@@ -358,6 +331,14 @@
     toast._t = setTimeout(function () { toastEl.classList.remove('on'); }, 1600);
   }
 
+  function showCombo(n) {
+    if (n < 2) return;
+    comboEl.textContent = n + ' 连';
+    comboEl.classList.add('on');
+    clearTimeout(showCombo._t);
+    showCombo._t = setTimeout(function () { comboEl.classList.remove('on'); }, 700);
+  }
+
   function showLevelTag(name) {
     levelTag.textContent = name;
     levelTag.classList.add('on');
@@ -367,14 +348,42 @@
   function spawnMote() {
     mote = {
       x: W * (0.42 + Math.random() * 0.16),
-      y: H * 0.10,
-      vx: (Math.random() - 0.5) * 24,
-      vy: 8,
+      y: H * 0.09,
+      vx: (Math.random() - 0.5) * 20,
+      vy: 6,
       trail: [],
       alive: true,
       onSilk: false,
-      grace: 1.15
+      grace: 1.35
     };
+  }
+
+  function makeHintSilk() {
+    if (!LEVELS[level].hint || !shards.length) return;
+    var pts = [];
+    var startY = H * 0.12;
+    pts.push({ x: W * 0.5, y: startY });
+    var order = [1, 0, 4, 3, 2];
+    for (var i = 0; i < order.length; i++) {
+      var sh = shards[order[i]];
+      pts.push({ x: sh.homeX, y: sh.homeY });
+    }
+    pts.push({ x: W * 0.55, y: H * 0.78 });
+    silk.push({ pts: densify(pts, 10), age: 0, life: 7.5, hint: true });
+  }
+
+  function densify(pts, step) {
+    var out = [pts[0]];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1];
+      var d = Math.hypot(b.x - a.x, b.y - a.y);
+      var n = Math.max(1, Math.floor(d / step));
+      for (var k = 1; k <= n; k++) {
+        var t = k / n;
+        out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      }
+    }
+    return out;
   }
 
   function buildLevel(idx) {
@@ -385,19 +394,18 @@
     drawing = null;
     particles = [];
     sparks = [];
+    floats = [];
     collected = 0;
     combo = 0;
     lives = 3;
     levelAge = 0;
     flash = 0;
+    bloom = 0;
     shards = L.shards.map(function (p, i) {
       return {
-        x: p[0] * W,
-        y: p[1] * H,
-        homeX: p[0] * W,
-        homeY: p[1] * H,
-        r: 9 + (i % 3),
-        got: false,
+        x: p[0] * W, y: p[1] * H,
+        homeX: p[0] * W, homeY: p[1] * H,
+        r: 9 + (i % 3), got: false,
         pulse: Math.random() * Math.PI * 2
       };
     });
@@ -405,10 +413,12 @@
     document.getElementById('stars').textContent = '0';
     document.getElementById('starsMax').textContent = String(shards.length);
     document.getElementById('lives').textContent = '3';
+    document.getElementById('score').textContent = String(score);
     inkFill.style.transform = 'scaleX(1)';
     spawnMote();
+    makeHintSilk();
     showLevelTag(L.name);
-    toast('拖动织丝 · 接住星火');
+    toast(L.hint ? '跟着淡丝试试 · 或自己织' : '拖动织丝 · 接住星火');
   }
 
   function startGame(fromLevel) {
@@ -417,6 +427,7 @@
     endPanel.classList.add('hidden');
     hud.style.opacity = '1';
     state = 'playing';
+    if (!fromLevel) score = 0;
     buildLevel(fromLevel || 0);
     tone(392, 0.18, 'sine', 0.05);
     tone(523, 0.28, 'triangle', 0.04);
@@ -431,8 +442,8 @@
       : '星火坠落';
     document.getElementById('endBlurb').innerHTML = win
       ? (level >= LEVELS.length - 1
-        ? '三座星座在你的丝线上醒来。<br /><strong>光听见了手的形状。</strong>'
-        : '丝轨还留着余温。<br />下一座星座在更深的夜色里等你。')
+        ? '三座星座在你的丝线上醒来。<br /><strong>光听见了手的形状。</strong><br />得分 ' + score
+        : '丝轨还留着余温。得分 ' + score + '<br />下一座星座在更深的夜色里等你。')
       : '丝散了，光也跟着散了。<br />再织一次——坠落本身也是一种开始。';
     nextBtn.style.display = (win && level < LEVELS.length - 1) ? 'inline-flex' : 'none';
     if (win) {
@@ -444,7 +455,6 @@
     }
   }
 
-  /* ---------- Input ---------- */
   function ptr(e) {
     if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
     return { x: e.clientX, y: e.clientY };
@@ -455,28 +465,29 @@
     e.preventDefault();
     ensureAudio();
     var p = ptr(e);
+    pointer.x = p.x; pointer.y = p.y; pointer.on = true;
     if (ink < 0.04) { toast('丝线不足 · 稍等回充'); return; }
-    drawing = { pts: [{ x: p.x, y: p.y }], age: 0, life: 5.2 };
+    drawing = { pts: [{ x: p.x, y: p.y }], age: 0, life: 6.2, hint: false };
     tone(660 + Math.random() * 80, 0.06, 'sine', 0.03);
   }
 
   function onMove(e) {
+    var p = ptr(e);
+    pointer.x = p.x; pointer.y = p.y;
     if (state !== 'playing' || !drawing) return;
     e.preventDefault();
-    var p = ptr(e);
     var lastPt = drawing.pts[drawing.pts.length - 1];
     var dx = p.x - lastPt.x, dy = p.y - lastPt.y;
     var dist = Math.hypot(dx, dy);
-    if (dist < 4) return;
-    var cost = dist * 0.00055 * (1.15 - LEVELS[level].ink * 0.15);
+    if (dist < 3.5) return;
+    var cost = dist * 0.00048 * (1.12 - LEVELS[level].ink * 0.12);
     if (ink < cost) {
       finishStroke();
       toast('丝线耗尽');
       return;
     }
     ink = Math.max(0, ink - cost);
-    // densify
-    var steps = Math.min(6, Math.floor(dist / 8));
+    var steps = Math.min(7, Math.floor(dist / 7));
     for (var i = 1; i <= steps; i++) {
       var t = i / steps;
       drawing.pts.push({ x: lastPt.x + dx * t, y: lastPt.y + dy * t });
@@ -487,10 +498,11 @@
     if (!drawing) return;
     if (drawing.pts.length > 2) silk.push(drawing);
     drawing = null;
+    pointer.on = false;
   }
 
   function onUp(e) {
-    if (!drawing) return;
+    if (!drawing) { pointer.on = false; return; }
     e.preventDefault();
     finishStroke();
   }
@@ -505,6 +517,7 @@
   document.getElementById('startBtn').addEventListener('click', function () { startGame(0); });
   document.getElementById('againBtn').addEventListener('click', function () {
     endPanel.classList.add('hidden');
+    if (state === 'clear' && level >= LEVELS.length - 1) score = 0;
     startGame(state === 'clear' && level >= LEVELS.length - 1 ? 0 : level);
   });
   nextBtn.addEventListener('click', function () {
@@ -512,7 +525,6 @@
     startGame(level + 1);
   });
 
-  /* ---------- Physics helpers ---------- */
   function nearestOnSilk(x, y) {
     var best = null;
     var list = silk.slice();
@@ -543,17 +555,21 @@
   function burst(x, y, color, n) {
     for (var i = 0; i < n; i++) {
       var a = Math.random() * Math.PI * 2;
-      var sp = 40 + Math.random() * 160;
+      var sp = 40 + Math.random() * 180;
       particles.push({
         x: x, y: y,
         vx: Math.cos(a) * sp,
         vy: Math.sin(a) * sp,
-        life: 0.4 + Math.random() * 0.7,
+        life: 0.45 + Math.random() * 0.75,
         age: 0,
-        r: 1 + Math.random() * 2.5,
+        r: 1 + Math.random() * 2.8,
         color: color
       });
     }
+  }
+
+  function floatText(x, y, text) {
+    floats.push({ x: x, y: y, text: text, age: 0, life: 0.9 });
   }
 
   function collectShard(sh) {
@@ -561,54 +577,57 @@
     sh.got = true;
     collected++;
     combo++;
+    var gain = 100 * combo;
+    score += gain;
     document.getElementById('stars').textContent = String(collected);
-    shake = 8 + combo;
+    document.getElementById('score').textContent = String(score);
+    shake = 8 + combo * 1.5;
     flash = 0.35;
-    burst(sh.x, sh.y, 'rgba(228,181,106,', 22);
-    burst(sh.x, sh.y, 'rgba(143,212,200,', 12);
+    burst(sh.x, sh.y, 'rgba(228,181,106,', 24);
+    burst(sh.x, sh.y, 'rgba(143,212,200,', 14);
+    floatText(sh.x, sh.y - 16, '+' + gain);
+    showCombo(combo);
     tone(440 + combo * 40, 0.12, 'sine', 0.06);
     tone(660 + combo * 30, 0.2, 'triangle', 0.04);
-    ink = Math.min(1, ink + 0.12);
+    ink = Math.min(1, ink + 0.14);
     if (collected >= shards.length) {
-      // constellation bloom
+      bloom = 1.2;
+      score += 500 + lives * 120;
+      document.getElementById('score').textContent = String(score);
       for (var i = 0; i < shards.length; i++) {
-        burst(shards[i].x, shards[i].y, 'rgba(232,238,242,', 10);
+        burst(shards[i].x, shards[i].y, 'rgba(232,238,242,', 14);
       }
-      setTimeout(function () { if (state === 'playing') endGame(true); }, 650);
+      setTimeout(function () { if (state === 'playing') endGame(true); }, 900);
     }
   }
 
-  /* ---------- Update ---------- */
   function update(dt) {
-    // ambient sparks
-    if (Math.random() < 0.35) {
+    if (Math.random() < 0.4) {
       sparks.push({
         x: Math.random() * W,
         y: Math.random() * H * 0.85,
-        vy: 8 + Math.random() * 20,
+        vy: 8 + Math.random() * 22,
         life: 1.2 + Math.random(),
         age: 0,
-        r: 0.6 + Math.random()
+        r: 0.55 + Math.random()
       });
     }
 
-    ink = Math.min(1, ink + dt * 0.085);
+    ink = Math.min(1, ink + dt * 0.09);
     inkFill.style.transform = 'scaleX(' + ink.toFixed(3) + ')';
 
-    // silk age
     for (var i = silk.length - 1; i >= 0; i--) {
-      silk[i].age += dt;
+      silk[i].age += dt * (silk[i].hint ? 0.55 : 1);
       if (silk[i].age > silk[i].life) silk.splice(i, 1);
     }
 
-    // particles
     for (var p = particles.length - 1; p >= 0; p--) {
       var pt = particles[p];
       pt.age += dt;
       pt.x += pt.vx * dt;
       pt.y += pt.vy * dt;
-      pt.vy += 40 * dt;
-      pt.vx *= 0.98;
+      pt.vy += 36 * dt;
+      pt.vx *= 0.985;
       if (pt.age > pt.life) particles.splice(p, 1);
     }
     for (var s = sparks.length - 1; s >= 0; s--) {
@@ -617,34 +636,45 @@
       sp.y += sp.vy * dt;
       if (sp.age > sp.life) sparks.splice(s, 1);
     }
+    for (var f = floats.length - 1; f >= 0; f--) {
+      floats[f].age += dt;
+      floats[f].y -= 28 * dt;
+      if (floats[f].age > floats[f].life) floats.splice(f, 1);
+    }
 
     shake = Math.max(0, shake - dt * 28);
     flash = Math.max(0, flash - dt);
+    bloom = Math.max(0, bloom - dt);
+
+    if (state === 'title') {
+      demoMote.t += dt;
+      return;
+    }
 
     if (state !== 'playing' || !mote || !mote.alive) return;
 
     levelAge += dt;
     if (mote.grace > 0) mote.grace -= dt;
 
-    var g = mote.grace > 0 ? 160 : 480;
+    var g = mote.grace > 0 ? 140 : 460;
     mote.vy += g * dt;
     mote.vx *= 0.999;
 
     var hit = nearestOnSilk(mote.x, mote.y);
     mote.onSilk = false;
-    if (hit && hit.d < 28) {
+    if (hit && hit.d < 30) {
       mote.onSilk = true;
-      var pull = Math.max(0, 1 - hit.d / 28);
-      mote.x += (hit.x - mote.x) * pull * 0.5;
-      mote.y += (hit.y - mote.y) * pull * 0.5;
+      var pull = Math.max(0, 1 - hit.d / 30);
+      mote.x += (hit.x - mote.x) * pull * 0.52;
+      mote.y += (hit.y - mote.y) * pull * 0.52;
       var spd = Math.hypot(mote.vx, mote.vy);
-      var target = Math.max(160, Math.min(500, spd * 0.92 + 80));
+      var target = Math.max(150, Math.min(520, spd * 0.93 + 85));
       var dot = mote.vx * hit.tx + mote.vy * hit.ty;
       var sx = dot >= 0 ? hit.tx : -hit.tx;
       var sy = dot >= 0 ? hit.ty : -hit.ty;
       mote.vx = sx * target;
-      mote.vy = sy * target * 0.9 - 36 * pull;
-      hit.silk.age += dt * 0.28;
+      mote.vy = sy * target * 0.9 - 40 * pull;
+      if (!hit.silk.hint) hit.silk.age += dt * 0.24;
     }
 
     mote.x += mote.vx * dt;
@@ -654,8 +684,8 @@
     if (mote.x > W - 12) { mote.x = W - 12; mote.vx = -Math.abs(mote.vx) * 0.6; }
 
     mote.trail.push({ x: mote.x, y: mote.y, a: 1 });
-    if (mote.trail.length > 28) mote.trail.shift();
-    for (var t = 0; t < mote.trail.length; t++) mote.trail[t].a *= 0.92;
+    if (mote.trail.length > 32) mote.trail.shift();
+    for (var t = 0; t < mote.trail.length; t++) mote.trail[t].a *= 0.9;
 
     for (var j = 0; j < shards.length; j++) {
       var sh = shards[j];
@@ -663,7 +693,7 @@
       if (sh.got) continue;
       sh.x = sh.homeX + Math.sin(sh.pulse) * 4;
       sh.y = sh.homeY + Math.cos(sh.pulse * 0.9) * 3;
-      if (Math.hypot(mote.x - sh.x, mote.y - sh.y) < 22 + sh.r) collectShard(sh);
+      if (Math.hypot(mote.x - sh.x, mote.y - sh.y) < 24 + sh.r) collectShard(sh);
     }
 
     if (mote.y > H + 40) {
@@ -682,37 +712,41 @@
     }
   }
 
-  /* ---------- Draw ---------- */
   function drawSilk(path, alphaMul) {
     var pts = path.pts;
     if (pts.length < 2) return;
     var lifeLeft = 1 - path.age / path.life;
     var a = Math.max(0, lifeLeft) * (alphaMul || 1);
+    if (path.hint) a *= 0.35;
 
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // glow
     ctx.beginPath();
     ctx.moveTo(pts[0].x, pts[0].y);
     for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.strokeStyle = 'rgba(143,212,200,' + (0.12 * a) + ')';
-    ctx.lineWidth = 14;
+    ctx.strokeStyle = 'rgba(143,212,200,' + ((path.hint ? 0.08 : 0.14) * a) + ')';
+    ctx.lineWidth = path.hint ? 10 : 16;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(pts[0].x, pts[0].y);
     for (var j = 1; j < pts.length; j++) ctx.lineTo(pts[j].x, pts[j].y);
-    ctx.strokeStyle = 'rgba(184,235,224,' + (0.55 * a) + ')';
-    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = path.hint
+      ? 'rgba(184,235,224,' + (0.28 * a) + ')'
+      : 'rgba(184,235,224,' + (0.62 * a) + ')';
+    ctx.lineWidth = path.hint ? 1.6 : 2.6;
+    if (path.hint) ctx.setLineDash([6, 10]);
     ctx.stroke();
+    ctx.setLineDash([]);
 
-    // shimmer dots
-    for (var k = 0; k < pts.length; k += 5) {
-      ctx.beginPath();
-      ctx.arc(pts[k].x, pts[k].y, 1.2, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + (0.35 * a) + ')';
-      ctx.fill();
+    if (!path.hint) {
+      for (var k = 0; k < pts.length; k += 4) {
+        ctx.beginPath();
+        ctx.arc(pts[k].x, pts[k].y, 1.15, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.4 * a) + ')';
+        ctx.fill();
+      }
     }
   }
 
@@ -722,23 +756,28 @@
     ctx.save();
     ctx.translate(ox, oy);
 
-    // background
-    var g = ctx.createRadialGradient(W * 0.5, H * 0.2, 0, W * 0.5, H * 0.55, Math.max(W, H) * 0.75);
-    g.addColorStop(0, '#0d1a20');
-    g.addColorStop(0.45, '#071015');
+    var g = ctx.createRadialGradient(W * 0.5, H * 0.18, 0, W * 0.5, H * 0.55, Math.max(W, H) * 0.78);
+    g.addColorStop(0, '#102028');
+    g.addColorStop(0.4, '#0a151b');
     g.addColorStop(1, '#040708');
     ctx.fillStyle = g;
     ctx.fillRect(-20, -20, W + 40, H + 40);
 
-    // vignette fog
-    var vg = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.2, W * 0.5, H * 0.5, H * 0.85);
+    // soft aurora band
+    var time = performance.now() * 0.001;
+    var ag = ctx.createLinearGradient(0, H * 0.25, W, H * 0.55);
+    ag.addColorStop(0, 'rgba(48,110,108,0)');
+    ag.addColorStop(0.45, 'rgba(64,130,118,' + (0.05 + 0.03 * Math.sin(time * 0.4)) + ')');
+    ag.addColorStop(1, 'rgba(48,110,108,0)');
+    ctx.fillStyle = ag;
+    ctx.fillRect(0, 0, W, H);
+
+    var vg = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.18, W * 0.5, H * 0.5, H * 0.88);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.58)');
     ctx.fillStyle = vg;
     ctx.fillRect(0, 0, W, H);
 
-    // bg stars
-    var time = performance.now() * 0.001;
     for (var i = 0; i < bgStars.length; i++) {
       var s = bgStars[i];
       var tw = 0.55 + 0.45 * Math.sin(time * s.s + s.p);
@@ -748,7 +787,6 @@
       ctx.fill();
     }
 
-    // ambient sparks
     for (var a = 0; a < sparks.length; a++) {
       var sp = sparks[a];
       var sa = 1 - sp.age / sp.life;
@@ -758,10 +796,9 @@
       ctx.fill();
     }
 
-    // constellation links (faint → bright as collected)
     if (shards.length) {
       var L = LEVELS[level];
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.2;
       for (var li = 0; li < L.links.length; li++) {
         var A = shards[L.links[li][0]], B = shards[L.links[li][1]];
         var both = A.got && B.got;
@@ -769,34 +806,38 @@
         ctx.beginPath();
         ctx.moveTo(A.x, A.y);
         ctx.lineTo(B.x, B.y);
-        ctx.strokeStyle = both
-          ? 'rgba(228,181,106,0.72)'
-          : one ? 'rgba(228,181,106,0.28)' : 'rgba(143,212,200,0.08)';
+        if (both) {
+          ctx.strokeStyle = 'rgba(228,181,106,' + (0.55 + 0.35 * bloom) + ')';
+          ctx.shadowColor = 'rgba(228,181,106,0.55)';
+          ctx.shadowBlur = 8 + bloom * 20;
+        } else {
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = one ? 'rgba(228,181,106,0.28)' : 'rgba(143,212,200,0.08)';
+        }
         ctx.stroke();
       }
+      ctx.shadowBlur = 0;
     }
 
-    // silk
     for (var si = 0; si < silk.length; si++) drawSilk(silk[si], 1);
     if (drawing) drawSilk(drawing, 1);
 
-    // shards
     for (var j = 0; j < shards.length; j++) {
       var sh = shards[j];
       var pulse = 0.65 + 0.35 * Math.sin(sh.pulse);
       if (sh.got) {
         ctx.beginPath();
-        ctx.arc(sh.x, sh.y, sh.r * 0.7, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(228,181,106,0.95)';
+        ctx.arc(sh.x, sh.y, sh.r * (1.8 + bloom * 1.2), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(228,181,106,' + (0.14 + bloom * 0.2) + ')';
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(sh.x, sh.y, sh.r * 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(228,181,106,0.12)';
+        ctx.arc(sh.x, sh.y, sh.r * 0.75, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,220,150,0.98)';
         ctx.fill();
       } else {
         ctx.beginPath();
-        ctx.arc(sh.x, sh.y, sh.r * 2.4 * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(143,212,200,0.08)';
+        ctx.arc(sh.x, sh.y, sh.r * 2.5 * pulse, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(143,212,200,0.09)';
         ctx.fill();
         ctx.beginPath();
         ctx.arc(sh.x, sh.y, sh.r, 0, Math.PI * 2);
@@ -804,36 +845,33 @@
         ctx.fill();
         ctx.beginPath();
         ctx.arc(sh.x - 2, sh.y - 2, sh.r * 0.35, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
         ctx.fill();
       }
     }
 
-    // mote
-    if (mote && mote.alive) {
+    if (mote && mote.alive && state === 'playing') {
       for (var t = 0; t < mote.trail.length; t++) {
         var tr = mote.trail[t];
         ctx.beginPath();
-        ctx.arc(tr.x, tr.y, 2 + t * 0.12, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(143,212,200,' + (0.15 * tr.a) + ')';
+        ctx.arc(tr.x, tr.y, 2.2 + t * 0.1, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(143,212,200,' + (0.16 * tr.a) + ')';
         ctx.fill();
       }
-      var glow = ctx.createRadialGradient(mote.x, mote.y, 0, mote.x, mote.y, 28);
-      glow.addColorStop(0, 'rgba(255,236,190,0.9)');
-      glow.addColorStop(0.35, 'rgba(228,181,106,0.35)');
+      var glow = ctx.createRadialGradient(mote.x, mote.y, 0, mote.x, mote.y, 34);
+      glow.addColorStop(0, 'rgba(255,236,190,0.95)');
+      glow.addColorStop(0.35, 'rgba(228,181,106,0.38)');
       glow.addColorStop(1, 'rgba(228,181,106,0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(mote.x, mote.y, 28, 0, Math.PI * 2);
+      ctx.arc(mote.x, mote.y, 34, 0, Math.PI * 2);
       ctx.fill();
-
       ctx.beginPath();
-      ctx.arc(mote.x, mote.y, mote.onSilk ? 5.5 : 4.2, 0, Math.PI * 2);
+      ctx.arc(mote.x, mote.y, mote.onSilk ? 5.8 : 4.4, 0, Math.PI * 2);
       ctx.fillStyle = '#fff8e8';
       ctx.fill();
     }
 
-    // particles
     for (var p = 0; p < particles.length; p++) {
       var pt = particles[p];
       var pa = 1 - pt.age / pt.life;
@@ -843,24 +881,61 @@
       ctx.fill();
     }
 
+    ctx.font = '600 14px "Cormorant Garamond", serif';
+    ctx.textAlign = 'center';
+    for (var fi = 0; fi < floats.length; fi++) {
+      var ft = floats[fi];
+      var fa = 1 - ft.age / ft.life;
+      ctx.fillStyle = 'rgba(228,181,106,' + fa + ')';
+      ctx.fillText(ft.text, ft.x, ft.y);
+    }
+
+    if (pointer.on && state === 'playing') {
+      var pg = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 40);
+      pg.addColorStop(0, 'rgba(143,212,200,0.18)');
+      pg.addColorStop(1, 'rgba(143,212,200,0)');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 40, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     if (flash > 0) {
       ctx.fillStyle = 'rgba(228,181,106,' + (flash * 0.12) + ')';
       ctx.fillRect(0, 0, W, H);
     }
+    if (bloom > 0) {
+      ctx.fillStyle = 'rgba(255,240,210,' + (bloom * 0.08) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
 
-    // title idle preview silk
     if (state === 'title') {
-      var cx = W * 0.5, cy = H * 0.62;
+      var cx = W * 0.5, cy = H * 0.66;
       ctx.beginPath();
-      for (var k = 0; k <= 40; k++) {
-        var u = k / 40;
-        var x = cx + Math.sin(u * Math.PI * 2 + time) * W * 0.22;
-        var y = cy + Math.cos(u * Math.PI * 3 + time * 0.7) * 28 + u * 40;
+      for (var k = 0; k <= 48; k++) {
+        var u = k / 48;
+        var x = cx + Math.sin(u * Math.PI * 2.2 + time) * W * 0.24;
+        var y = cy + Math.cos(u * Math.PI * 3.1 + time * 0.7) * 26 + u * 36;
         if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = 'rgba(143,212,200,0.18)';
+      ctx.strokeStyle = 'rgba(143,212,200,0.22)';
       ctx.lineWidth = 2;
       ctx.stroke();
+
+      var tt = (demoMote.t % 4) / 4;
+      var mx = cx + Math.sin(tt * Math.PI * 2.2 + time) * W * 0.24;
+      var my = cy + Math.cos(tt * Math.PI * 3.1 + time * 0.7) * 26 + tt * 36;
+      var dg = ctx.createRadialGradient(mx, my, 0, mx, my, 26);
+      dg.addColorStop(0, 'rgba(255,236,190,0.85)');
+      dg.addColorStop(1, 'rgba(228,181,106,0)');
+      ctx.fillStyle = dg;
+      ctx.beginPath();
+      ctx.arc(mx, my, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(mx, my, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff8e8';
+      ctx.fill();
     }
 
     ctx.restore();
@@ -875,6 +950,40 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  // screenshot / demo helpers
+  if (shotMode === 'play' || shotMode === 'clear' || shotMode === 'fail') {
+    setTimeout(function () {
+      startGame(0);
+      if (shotMode === 'clear' || shotMode === 'fail') {
+        setTimeout(function () {
+          // force a photogenic mid-play state then end
+          for (var i = 0; i < shards.length; i++) {
+            shards[i].got = true;
+            burst(shards[i].x, shards[i].y, 'rgba(228,181,106,', 8);
+          }
+          collected = shards.length;
+          document.getElementById('stars').textContent = String(collected);
+          silk.push({
+            pts: densify([
+              { x: W * 0.2, y: H * 0.2 },
+              { x: W * 0.45, y: H * 0.35 },
+              { x: W * 0.7, y: H * 0.28 },
+              { x: W * 0.8, y: H * 0.55 }
+            ], 12),
+            age: 0.4, life: 8, hint: false
+          });
+          if (mote) { mote.x = W * 0.55; mote.y = H * 0.4; mote.vy = 0; mote.grace = 2; }
+          if (shotMode === 'clear') {
+            bloom = 1;
+            setTimeout(function () { endGame(true); }, 400);
+          } else {
+            setTimeout(function () { endGame(false); }, 400);
+          }
+        }, 500);
+      }
+    }, 200);
+  }
 })();
 </script>
 </body>
