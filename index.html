@@ -209,7 +209,7 @@
   ];
 
   var state = 'title';
-  var level = 0, ink = 1, silk = [], drawing = null, dragMoved = false, downAt = null;
+  var level = 0, ink = 1, silk = [], ghosts = [], drawing = null, dragMoved = false, downAt = null;
   var mote = null, shards = [], anchors = [], rifts = [], moths = [];
   var particles = [], sparks = [], floats = [];
   var shake = 0, flash = 0, bloom = 0, collected = 0, combo = 0, score = 0, lives = 3;
@@ -260,19 +260,21 @@
     mote = { x:W*0.5, y:H*0.08, vx:(Math.random()-0.5)*16, vy:4, trail:[], alive:true, onSilk:false, grace:1.4 };
   }
 
-  function makeHintSilk() {
+  function makeHintGhost() {
+    // 仅视觉提示，不可骑乘 —— 避免星火一直卡在教学线上
     if (!LEVELS[level].hint || !shards.length) return;
     var pts = [{ x:W*0.5, y:H*0.1 }];
     var ordered = shards.slice().sort(function (a,b){ return a.order-b.order; });
-    for (var i = 0; i < ordered.length; i++) pts.push({ x:ordered[i].homeX, y:ordered[i].homeY });
-    pts.push({ x:W*0.55, y:H*0.82 });
-    silk.push({ pts:densify(pts, 11), age:0, life:8, hint:true });
+    for (var i = 0; i < Math.min(3, ordered.length); i++) {
+      pts.push({ x:ordered[i].homeX, y:ordered[i].homeY });
+    }
+    ghosts.push({ pts:densify(pts, 14), age:0, life:2.8 });
   }
 
   function buildLevel(idx) {
     level = idx;
     var L = LEVELS[idx];
-    ink = 1; silk = []; drawing = null; anchors = []; moths = []; particles = []; sparks = []; floats = [];
+    ink = 1; silk = []; ghosts = []; drawing = null; anchors = []; moths = []; particles = []; sparks = []; floats = [];
     collected = 0; combo = 0; lives = 3; nextOrder = 1; seqStreak = 0;
     anchorLeft = L.anchors; levelAge = 0; mothTimer = 0; flash = 0; bloom = 0;
     shards = L.shards.map(function (s) {
@@ -292,7 +294,7 @@
     document.getElementById('seq').textContent = '1';
     inkFill.style.transform = 'scaleX(1)';
     spawnMote();
-    makeHintSilk();
+    makeHintGhost();
     showLevelTag(L.name);
     toast(L.teach);
   }
@@ -502,7 +504,7 @@
   function spawnMoth() {
     if (!silk.length) return;
     var s = silk[Math.floor(Math.random() * silk.length)];
-    if (s.hint || s.pts.length < 4) return;
+    if (s.pts.length < 4) return;
     moths.push({ silk:s, seg:0, t:0, x:s.pts[0].x, y:s.pts[0].y, speed:42 + Math.random()*24 });
   }
 
@@ -518,8 +520,12 @@
     }
     inkFill.style.transform = 'scaleX(' + ink.toFixed(3) + ')';
 
+    for (var gi = ghosts.length-1; gi >= 0; gi--) {
+      ghosts[gi].age += dt;
+      if (ghosts[gi].age > ghosts[gi].life) ghosts.splice(gi, 1);
+    }
     for (var i = silk.length-1; i >= 0; i--) {
-      silk[i].age += dt * (silk[i].hint ? 0.5 : 1);
+      silk[i].age += dt;
       // burn near rifts
       for (var r = 0; r < rifts.length; r++) {
         var rf = rifts[r];
@@ -615,7 +621,7 @@
       var sx = dot >= 0 ? hit.tx : -hit.tx, sy = dot >= 0 ? hit.ty : -hit.ty;
       mote.vx = sx * target;
       mote.vy = sy * target * 0.9 - 38 * pull;
-      if (!hit.silk.hint) hit.silk.age += dt * 0.22;
+      hit.silk.age += dt * 0.22;
     }
 
     mote.x += mote.vx * dt; mote.y += mote.vy * dt;
@@ -642,19 +648,23 @@
     if (mote.y > H + 40) loseLife('星火掉出画面');
   }
 
-  function drawSilk(path) {
+  function drawSilk(path, ghost) {
     var pts = path.pts; if (pts.length < 2) return;
-    var a = Math.max(0, 1 - path.age/path.life) * (path.hint ? 0.35 : 1);
+    var a = Math.max(0, 1 - path.age/path.life) * (ghost ? 0.55 : 1);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.strokeStyle = 'rgba(143,212,200,' + ((path.hint?0.07:0.13)*a) + ')';
-    ctx.lineWidth = path.hint ? 9 : 15; ctx.stroke();
+    if (!ghost) {
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.strokeStyle = 'rgba(143,212,200,' + (0.13*a) + ')';
+      ctx.lineWidth = 15; ctx.stroke();
+    }
     ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
     for (var j = 1; j < pts.length; j++) ctx.lineTo(pts[j].x, pts[j].y);
-    if (path.hint) ctx.setLineDash([6,10]);
-    ctx.strokeStyle = 'rgba(184,235,224,' + ((path.hint?0.25:0.6)*a) + ')';
-    ctx.lineWidth = path.hint ? 1.5 : 2.5; ctx.stroke(); ctx.setLineDash([]);
+    if (ghost) ctx.setLineDash([5, 12]);
+    ctx.strokeStyle = ghost
+      ? 'rgba(228,181,106,' + (0.22*a) + ')'
+      : 'rgba(184,235,224,' + (0.6*a) + ')';
+    ctx.lineWidth = ghost ? 1.4 : 2.5; ctx.stroke(); ctx.setLineDash([]);
   }
 
   function draw() {
@@ -710,8 +720,9 @@
       ctx.shadowBlur = 0;
     }
 
-    for (var si = 0; si < silk.length; si++) drawSilk(silk[si]);
-    if (drawing) drawSilk(drawing);
+    for (var gi = 0; gi < ghosts.length; gi++) drawSilk(ghosts[gi], true);
+    for (var si = 0; si < silk.length; si++) drawSilk(silk[si], false);
+    if (drawing) drawSilk(drawing, false);
 
     // anchors
     for (var ai = 0; ai < anchors.length; ai++) {
