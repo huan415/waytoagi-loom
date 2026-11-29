@@ -963,7 +963,9 @@
             burst(shards[i].x, shards[i].y, 'rgba(228,181,106,', 8);
           }
           collected = shards.length;
+          score = 1280;
           document.getElementById('stars').textContent = String(collected);
+          document.getElementById('score').textContent = String(score);
           silk.push({
             pts: densify([
               { x: W * 0.2, y: H * 0.2 },
